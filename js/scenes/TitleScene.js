@@ -23,7 +23,7 @@ class TitleScene extends Phaser.Scene {
     // 만든 사람 (맨 위에 작게)
     if (ui.credit) txt(this, W / 2, Math.max(28, dy + 36), ui.credit, { size: 24, color: THEME.color.sub }).setAlpha(0.85);
 
-    const title = txt(this, W / 2, dy + 250, ui.title, { size: 108, bold: true, color: THEME.color.ink });
+    const title = txt(this, W / 2, dy + 250, ui.title, { size: 108, color: THEME.color.ink });
     this.tweens.add({ targets: title, scale: 1.03, duration: 1400, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
     txt(this, W / 2, dy + 345, ui.subtitle, { size: 32, color: THEME.color.sub, wrap: 640 });
 
@@ -35,7 +35,7 @@ class TitleScene extends Phaser.Scene {
       { size: 26, color: THEME.color.accentDark });
     change.setInteractive({ useHandCursor: true }).on('pointerup', () => this.askProfile());
 
-    txt(this, W / 2, dy + 462, recommend ? ui.recommendPrompt : ui.selectCharacter, { size: 36, bold: true });
+    txt(this, W / 2, dy + 462, recommend ? ui.recommendPrompt : ui.selectCharacter, { size: 36 });
 
     const chars = script.characters;
     const cleared = GameState.loadCleared();
@@ -50,7 +50,7 @@ class TitleScene extends Phaser.Scene {
     }
 
     // 짧게 하기 토글 (흡연구역 앞에서 QR 찍은 사람은 시간이 짧을 수 있어서)
-    const shortText = txt(this, W / 2, dy + 1150, '', { size: 26, bold: true });
+    const shortText = txt(this, W / 2, dy + 1150, '', { size: 26 });
     const shortBg = this.add.graphics();
     const paintShort = () => {
       const on = GameState.load('short', false);
@@ -91,7 +91,7 @@ class TitleScene extends Phaser.Scene {
     const top = H / 2 - panelH / 2;
     const panel = this.add.graphics().setDepth(D);
     drawCard(panel, 40, top, W - 80, panelH, { radius: 40, depth: 10, lineWidth: 5 });
-    const q = txt(this, W / 2, top + 110, ui.profileQuestion, { size: 40, bold: true, wrap: 580, lineSpacing: 12 }).setDepth(D);
+    const q = txt(this, W / 2, top + 110, ui.profileQuestion, { size: 40, wrap: 580, lineSpacing: 12 }).setDepth(D);
     const hint = txt(this, W / 2, top + 210, ui.profileHint, { size: 26, color: THEME.color.sub, wrap: 560 }).setDepth(D);
     const parts = [dim, panel, q, hint];
     ['smoker', 'nonsmoker', 'secret'].forEach((key, i) => {
@@ -116,9 +116,9 @@ class TitleScene extends Phaser.Scene {
 
     const faceY = -150;
     const face = this.add.image(0, faceY, key).setDisplaySize(190, 190);
-    const name = txt(this, 0, -24, ch.name, { size: 46, bold: true });
+    const name = txt(this, 0, -24, ch.name, { size: 46 });
 
-    const tag = txt(this, 0, 36, ch.tag, { size: 28, bold: true, color: '#ffffff' });
+    const tag = txt(this, 0, 36, ch.tag, { size: 28, color: '#ffffff' });
     const tagBg = this.add.graphics();
     tagBg.fillStyle(hex(ch.color), 1);
     tagBg.fillRoundedRect(-tag.width / 2 - 20, 36 - 23, tag.width + 40, 46, 23);
@@ -131,7 +131,7 @@ class TitleScene extends Phaser.Scene {
     // 추천 캐릭터는 왼쪽 위에 "👉 추천" + 살짝 통통
     if (recommended) {
       const ui = this.registry.get('script').ui;
-      const badge = txt(this, -w / 2 + 20, -h / 2 + 30, ui.recommendBadge, { size: 24, bold: true, color: '#ffffff', ox: 0 });
+      const badge = txt(this, -w / 2 + 20, -h / 2 + 30, ui.recommendBadge, { size: 24, color: '#ffffff', ox: 0 });
       const badgeBg = this.add.graphics();
       badgeBg.fillStyle(hex(THEME.color.accentDark), 1).fillRoundedRect(-w / 2 + 6, -h / 2 + 10, badge.width + 28, 40, 20);
       c.add([badgeBg, badge]);
@@ -140,7 +140,7 @@ class TitleScene extends Phaser.Scene {
 
     // 이미 끝낸 루트는 오른쪽 위에 "✔ 완료"
     if (done) {
-      const mark = txt(this, w / 2 - 20, -h / 2 + 30, this.registry.get('script').ui.cleared, { size: 24, bold: true, color: '#ffffff', ox: 1 });
+      const mark = txt(this, w / 2 - 20, -h / 2 + 30, this.registry.get('script').ui.cleared, { size: 24, color: '#ffffff', ox: 1 });
       const markBg = this.add.graphics();
       markBg.fillStyle(hex(ch.color), 1).fillRoundedRect(w / 2 - 20 - mark.width - 14, -h / 2 + 10, mark.width + 28, 40, 20);
       c.add([markBg, mark]);

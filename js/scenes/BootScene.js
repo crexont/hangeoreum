@@ -1,5 +1,5 @@
 // 데이터(JSON) 로드 + 그림 준비.
-// config.images에 경로가 있으면 그 이미지를, 없으면 코드로 그린 그림을 써요.
+// config.images의 그림(대화 캐릭터·배경 사진)을 받고, 걷기 도트 그림과 모자이크 배경을 만들어요.
 class BootScene extends Phaser.Scene {
   constructor() {
     super('Boot');
@@ -28,9 +28,9 @@ class BootScene extends Phaser.Scene {
     this.registry.set('script', script);
     this.registry.set('config', config);
 
-    // 그림 파일이 아직 없어도(404) 게임은 계속 — 그 키만 임시 그림을 써요
+    // 그림을 못 받아도(404) 게임은 계속 — 파일이 있는지는 tools/check-script.js가 확인해요
     this.load.on('loaderror', (file) => {
-      if (file.type === 'image') console.info('그림이 없어서 임시 그림을 써요:', file.src);
+      if (file.type === 'image') console.info('그림을 못 받았어요:', file.src);
     });
     let count = 0;
     for (const [key, path] of Object.entries(config.images || {})) {
@@ -43,7 +43,7 @@ class BootScene extends Phaser.Scene {
     let waiting = 2;
     const done = () => {
       if (--waiting > 0) return;
-      this.makePlaceholders();
+      this.makePixelSprites();
       this.makeBlurredBackgrounds(config);
       this.scene.start('Title');
     };
@@ -68,12 +68,10 @@ class BootScene extends Phaser.Scene {
     return Promise.race([fonts, new Promise((r) => setTimeout(r, 4000))]).then(() => loading.destroy());
   }
 
-  makePlaceholders() {
-    // 걷기용 도트 그림 (대화 그림을 config 이미지로 바꾼 캐릭터도 걷기는 도트)
+  // 걷기용 도트 그림 (캐릭터·연기)
+  makePixelSprites() {
     for (const k of Object.keys(CHARACTER_ART)) makeWalkSprites(this, k);
     makePixelSmoke(this);
-    // 대화 그림 파일이 없거나 못 받았으면 코드로 그린 동물(characterArt.js)
-    for (const k of Object.keys(CHARACTER_ART)) if (!this.textures.exists(k)) makeAnimalTexture(this, k);
   }
 
   // 대화 배경 사진(bg_<위치>)을 화면 크기에 맞게 잘라(cover) 도트 그림처럼 만든 텍스처 bgblur_<위치>.

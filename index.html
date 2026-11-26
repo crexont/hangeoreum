@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#FBF5E9">
   <title>한 걸음만</title>
-  <link rel="stylesheet" href="css/style.css?v=39">
+  <link rel="stylesheet" href="css/style.css?v=40">
 </head>
 <body>
   <div id="game"></div>
@@ -13,27 +13,30 @@
   <noscript>이 게임은 자바스크립트가 필요해요.</noscript>
 
   <!-- 게임 엔진 (Phaser 3, 버전 고정) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/phaser/3.80.1/phaser.min.js"></script>
+  <!-- integrity: CDN 파일이 바뀌면 실행하지 않아요 (값은 cdnjs의 sha512) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/phaser/3.80.1/phaser.min.js"
+    integrity="sha512-zQK11u7QyhUWLmhK+Kyn4Oac0n2d5+AcuEiCagfm2YrGa2wMrdbj5EJammEmGU7bGnckmRoNTUT29Dl+DaRSlg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- 배포할 때마다 BUILD와 아래 ?v= 숫자를 같이 올려요 (폰 브라우저가 예전 파일을 쓰지 않게) -->
-  <script>window.BUILD = 39;</script>
+  <script>window.BUILD = 40;</script>
 
   <!-- 공용 -->
-  <script src="js/ui/theme.js?v=39"></script>
-  <script src="js/ui/widgets.js?v=39"></script>
-  <script src="js/ui/characterArt.js?v=39"></script>
-  <script src="js/ui/pixelArt.js?v=39"></script>
-  <script src="js/ui/DialogueBox.js?v=39"></script>
-  <script src="js/state.js?v=39"></script>
-  <script src="js/mapLayout.js?v=39"></script>
+  <script src="js/ui/theme.js?v=40"></script>
+  <script src="js/ui/widgets.js?v=40"></script>
+  <script src="js/ui/characterArt.js?v=40"></script>
+  <script src="js/ui/pixelArt.js?v=40"></script>
+  <script src="js/ui/DialogueBox.js?v=40"></script>
+  <script src="js/state.js?v=40"></script>
+  <script src="js/mapLayout.js?v=40"></script>
 
   <!-- 씬 -->
-  <script src="js/scenes/BootScene.js?v=39"></script>
-  <script src="js/scenes/TitleScene.js?v=39"></script>
-  <script src="js/scenes/WalkScene.js?v=39"></script>
-  <script src="js/scenes/DialogueScene.js?v=39"></script>
-  <script src="js/scenes/EndingScene.js?v=39"></script>
+  <script src="js/scenes/BootScene.js?v=40"></script>
+  <script src="js/scenes/TitleScene.js?v=40"></script>
+  <script src="js/scenes/WalkScene.js?v=40"></script>
+  <script src="js/scenes/DialogueScene.js?v=40"></script>
+  <script src="js/scenes/EndingScene.js?v=40"></script>
 
-  <script src="js/main.js?v=39"></script>
+  <script src="js/main.js?v=40"></script>
 </body>
 </html>

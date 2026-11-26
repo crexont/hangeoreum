@@ -12,10 +12,8 @@ const THEME = {
     accent: '#E8833A',
     accentDark: '#C9631F',
     button: '#3F7A5A',   // 기본 버튼 (포스터의 진초록 띠)
-    panel: '#FFFFFF',
     line: '#D7E5CC',
     shadow: '#E4DAC4',   // 카드·버튼 아래 깔리는 납작한 그림자
-    locked: '#C9C2B8',
     late: '#E0705A',
     pov: '#B99AD6'
   }

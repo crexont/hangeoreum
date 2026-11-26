@@ -32,7 +32,7 @@ class DialogueScene extends Phaser.Scene {
     this.bgPhoto = null;
     this.drawBackground(this.dlg.bg);
     this.povLayer = this.add.rectangle(0, 0, THEME.W, THEME.H, hex(THEME.color.pov), 0).setOrigin(0).setDepth(10);
-    this.povTag = txt(this, THEME.W / 2, this.boxY - 450, '', { size: 30, bold: true, color: '#ffffff' }).setDepth(11).setVisible(false);
+    this.povTag = txt(this, THEME.W / 2, this.boxY - 450, '', { size: 30, color: '#ffffff' }).setDepth(11).setVisible(false);
     this.povTagBg = this.add.graphics().setDepth(10.5).setVisible(false);
 
     this.createPortraits(this.dlg.cast || []);
@@ -114,7 +114,7 @@ class DialogueScene extends Phaser.Scene {
     const dim = this.add.rectangle(0, 0, W, H, 0x000000, 0.55).setOrigin(0).setDepth(D).setInteractive();
     const panel = this.add.graphics().setDepth(D);
     drawCard(panel, 30, 120, W - 60, H - 240, { radius: 34, depth: 10, lineWidth: 5 });
-    const title = txt(this, W / 2, 175, ui.logTitle, { size: 34, bold: true }).setDepth(D);
+    const title = txt(this, W / 2, 175, ui.logTitle, { size: 34 }).setDepth(D);
     const body = txt(this, 60, 230, lines.join('\n\n'), { size: 27, wrap: W - 120, align: 'left', ox: 0, oy: 0, lineSpacing: 6 }).setDepth(D);
     // 넘치면 아래쪽(최근 대사)이 보이게
     const maxH = H - 400;
@@ -129,51 +129,15 @@ class DialogueScene extends Phaser.Scene {
     });
   }
 
-  // bg = 위치 이름 (classroom, cafeteria, stairs, building, studentcenter, path)
-  // 실제 학교 사진이 있으면 흐리게 처리한 사진(BootScene이 만든 bgblur_<위치>)을 깔아요.
-  // 사진이 없으면: 걷기 위에 겹친 대화는 예전처럼 걷기 화면을 살짝 어둡게, 장면 대화는 코드로 그린 배경.
+  // bg = 위치 이름 (classroom, cafeteria, cafeteria_m, stairs, building, studentcenter)
+  // BootScene이 모자이크 처리한 사진(bgblur_<위치>)을 깔아요. 사진을 못 받았으면 화면을 살짝 어둡게만.
   drawBackground(bg) {
     const photo = bg ? 'bgblur_' + bg : null;
     if (photo && this.textures.exists(photo)) {
       this.bgPhoto = this.add.image(0, 0, photo).setOrigin(0);
       return;
     }
-    if (this.opts.resume) bg = null;
-    else if (bg) bg = bg.replace(/_m$/, ''); // 민우 시점 사진(예: cafeteria_m)이 없으면 같은 장소의 그린 배경
-    const g = this.add.graphics();
-    if (bg === 'classroom') {
-      g.fillStyle(0xe7f0f7, 1).fillRect(0, 0, THEME.W, 560);
-      g.fillStyle(0xf1e4cf, 1).fillRect(0, 560, THEME.W, THEME.H - 560);
-      g.fillStyle(0x8a6d4a, 1).fillRect(90, 80, 540, 270);
-      g.fillStyle(0x3f6b55, 1).fillRect(104, 94, 512, 242);
-      txt(this, 360, 200, '다음 수업 ✏️\n디자인씽킹', { size: 34, color: '#e8f3ea' });
-      g.fillStyle(0xc9a77c, 1);
-      for (let i = 0; i < 3; i++) g.fillRoundedRect(40 + i * 230, this.boxY - 50, 180, 40, 8);
-      g.fillStyle(0xcfe7f5, 1).fillRect(650, 380, 60, 140); // 창문
-    } else if (bg === 'cafeteria') {
-      g.fillStyle(0xfbe9d0, 1).fillRect(0, 0, THEME.W, 560);
-      g.fillStyle(0xf3dcc0, 1).fillRect(0, 560, THEME.W, THEME.H - 560);
-      g.fillStyle(0xd9792a, 1).fillRoundedRect(110, 90, 500, 110, 18); // 메뉴판
-      txt(this, 360, 145, '오늘의 메뉴  🍱 돈가스', { size: 38, bold: true, color: '#ffffff' });
-      g.fillStyle(0xc9a77c, 1).fillRect(0, 380, THEME.W, 60); // 배식대
-      txt(this, 360, 330, '🍚  🥗  🍲  🥤', { size: 56 });
-      g.fillStyle(0xe2c49c, 1);
-      for (let i = 0; i < 3; i++) g.fillRoundedRect(40 + i * 230, this.boxY - 50, 180, 40, 8);
-    } else if (bg === 'stairs') {
-      // 진엔딩: 계단 + 흡연구역을 정면에서 본 느낌
-      g.fillStyle(0xc4e5a8, 1).fillRect(0, 0, THEME.W, THEME.H);
-      g.fillStyle(0xddd7ce, 1).fillRect(200, 0, 220, THEME.H);
-      g.lineStyle(4, 0xbdb5a9, 1);
-      for (let y = 20; y < THEME.H; y += 34) g.lineBetween(200, y, 420, y);
-      g.fillStyle(0xd3ccc1, 1).fillRoundedRect(470, 120, 230, 420, 20);
-      txt(this, 585, 170, '🚬 흡연구역', { size: 28, bold: true });
-      txt(this, 330, 300, '☁️', { size: 80 }).setAlpha(0.6);
-      txt(this, 100, 200, '🌳', { size: 70 });
-      txt(this, 90, 480, '🌷', { size: 50 });
-    } else {
-      // 걷기 화면 위에 겹칠 때는 살짝 어둡게
-      g.fillStyle(hex(THEME.color.ink), 0.32).fillRect(0, 0, THEME.W, THEME.H);
-    }
+    this.add.graphics().fillStyle(hex(THEME.color.ink), 0.32).fillRect(0, 0, THEME.W, THEME.H);
   }
 
   createPortraits(cast) {
@@ -192,10 +156,12 @@ class DialogueScene extends Phaser.Scene {
   }
 
   // 표정 바꾸기 (script.json 대사의 face / faces). 바뀌면 살짝 통 튀어요.
+  // 표정 그림(<키>__<표정>)이 없는 캐릭터(조연)는 기본 그림
   setFace(id, expr) {
     const img = this.portraits[id];
     if (!img) return;
-    const key = makeAnimalTexture(this, id, expr);
+    const face = `${id}__${expr}`;
+    const key = expr !== 'normal' && this.textures.exists(face) ? face : id;
     if (img.texture.key === key) return;
     img.setTexture(key);
     this.tweens.add({ targets: img, y: img.y - 14, duration: 90, yoyo: true });

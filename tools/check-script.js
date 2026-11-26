@@ -57,6 +57,34 @@ for (const [key, file] of Object.entries(config.images || {})) {
   if (file && !fs.existsSync(path.join(root, file))) problems.push(`config.json images.${key}: 파일 "${file}"이 없어요`);
 }
 
+// 플래그 오타: 조건(if·requires·farIf·encounterIf)에 쓰는데 어디서도 켜지지 않는 플래그
+// 코드가 켜는 플래그(GameState.reset, WalkScene)도 여기 목록에 넣어요
+const setFlags = new Set(['late', 'smelly', 'glared', 'short', 'mirror_considerate']);
+for (const w of config.weathers || []) setFlags.add('weather_' + w.id);
+const usedFlags = [];
+(function walk(o, at) {
+  if (Array.isArray(o)) return o.forEach((x) => walk(x, at));
+  if (!o || typeof o !== 'object') return;
+  for (const [k, v] of Object.entries(o)) {
+    if (k === 'set') [].concat(v).forEach((f) => setFlags.add(f));
+    if (k === 'memo' && typeof v === 'string') setFlags.add('mirror_' + v.replace('=', '_'));
+    if (k === 'id' && o.from) ['late_', 'smelly_', 'spot_near_', 'spot_far_'].forEach((p) => setFlags.add(p + v)); // 쉬는 시간
+    if (k === 'if' || k === 'farIf' || k === 'encounterIf') usedFlags.push([v, at]);
+    if (k === 'requires') v.forEach((f) => usedFlags.push([f, at]));
+    walk(v, typeof v === 'object' ? `${at} > ${k}` : at);
+  }
+})(script, 'script.json');
+for (const [f, at] of usedFlags) {
+  if (f && !setFlags.has(f.replace(/^!/, ''))) problems.push(`${at}: 플래그 "${f}"를 켜는 곳이 없어요 (오타?)`);
+}
+
+// 버전: index.html의 ?v= 숫자가 모두 BUILD와 같아야 폰이 새 파일을 받아요
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const build = (html.match(/window\.BUILD\s*=\s*(\d+)/) || [])[1];
+for (const [, v] of html.matchAll(/\?v=(\d+)/g)) {
+  if (v !== build) problems.push(`index.html: ?v=${v}가 BUILD(${build})와 달라요`);
+}
+
 if (problems.length) {
   console.log(problems.map((p) => '✗ ' + p).join('\n'));
   process.exit(1);

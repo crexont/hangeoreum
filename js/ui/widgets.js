@@ -27,7 +27,6 @@ function makeButton(scene, x, y, w, h, label, onClick, opts = {}) {
   const t = txt(scene, 0, 0, label, {
     size: opts.size || 32,
     color: opts.textColor || '#ffffff',
-    bold: opts.bold ?? true,
     wrap: w > 160 ? w - 48 : undefined // 아이콘만 있는 작은 버튼은 줄바꿈 안 함
   });
   face.add([g, t]);
@@ -97,7 +96,7 @@ function startTrueEnding(scene) {
 
 // 하트가 톡 떠오르는 효과 (배려 선택 피드백)
 function floatHeart(scene, x, y, label) {
-  const t = txt(scene, x, y, '💛' + (label ? ' ' + label : ''), { size: 40, bold: true, color: THEME.color.accentDark });
+  const t = txt(scene, x, y, '💛' + (label ? ' ' + label : ''), { size: 40, color: THEME.color.accentDark });
   t.setDepth(20000).setScrollFactor(0);
   scene.tweens.add({ targets: t, y: y - 90, alpha: 0, duration: 1300, ease: 'Sine.out', onComplete: () => t.destroy() });
 }

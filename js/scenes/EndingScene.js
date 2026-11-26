@@ -65,8 +65,8 @@ class EndingScene extends Phaser.Scene {
     const top = Math.min(60, (THEME.H - 1180) / 2);
 
     items.push(txt(this, W / 2, top + 90, this.ending.art, { size: 60 }));
-    items.push(txt(this, W / 2, top + 175, ui.endingLabel, { size: 26, bold: true, color: THEME.color.accent }));
-    items.push(txt(this, W / 2, top + 230, this.ending.title, { size: 58, bold: true }));
+    items.push(txt(this, W / 2, top + 175, ui.endingLabel, { size: 26, color: THEME.color.accent }));
+    items.push(txt(this, W / 2, top + 230, this.ending.title, { size: 58 }));
 
     let y = top + 290;
     if (!this.isTrue) {
@@ -111,7 +111,7 @@ class EndingScene extends Phaser.Scene {
     const g = this.add.graphics();
     drawCard(g, x, y, w, h, { radius: 28, depth: 8, lineWidth: 4 });
     c.add(g);
-    c.add(txt(this, x + 32, y + 40, title, { size: 30, bold: true, ox: 0 }));
+    c.add(txt(this, x + 32, y + 40, title, { size: 30, ox: 0 }));
     rows.forEach((r, i) => {
       const ry = y + 70 + i * rowH + rowH / 2;
       let value;
@@ -121,7 +121,7 @@ class EndingScene extends Phaser.Scene {
         value = (r.decimals ? v.toFixed(r.decimals) : Math.round(v)) + r.unit;
       }
       c.add(txt(this, x + 32, ry, `${r.emoji} ${r.label}`, { size: 28, color: THEME.color.ink, ox: 0 }));
-      c.add(txt(this, x + w - 32, ry, value, { size: 30, bold: true, color: THEME.color.accentDark, ox: 1 }));
+      c.add(txt(this, x + w - 32, ry, value, { size: 30, color: THEME.color.accentDark, ox: 1 }));
     });
     return c;
   }
@@ -148,7 +148,7 @@ class EndingScene extends Phaser.Scene {
     const items = [];
     const top = Math.min(40, (H - 1180) / 2);
 
-    items.push(txt(this, W / 2, top + 80, ui.voiceTitle, { size: 40, bold: true }));
+    items.push(txt(this, W / 2, top + 80, ui.voiceTitle, { size: 40 }));
     items.push(txt(this, W / 2, top + 130, ui.voiceSub, { size: 26, color: THEME.color.sub }));
 
     let quotes;
@@ -171,7 +171,7 @@ class EndingScene extends Phaser.Scene {
 
     // 오늘의 한 걸음 (평소 흡연 여부에 맞춘 선택지, 안 골라도 돼요)
     y += 20;
-    items.push(txt(this, W / 2, y, ui.pledgeQuestion, { size: 32, bold: true }));
+    items.push(txt(this, W / 2, y, ui.pledgeQuestion, { size: 32 }));
     const profile = GameState.getProfile() || 'secret';
     const options = ui.pledges[profile] || ui.pledges.secret;
     const btnH = 84, gap = 10; // 도트 글꼴은 넓어서 긴 문구가 2줄이 됨
@@ -208,7 +208,7 @@ class EndingScene extends Phaser.Scene {
     const items = [];
 
     // 공통 메시지 카드 (위쪽 빈 공간 가운데)
-    const msg = txt(this, W / 2, 0, this.script.endingMessage, { size: 34, bold: true, wrap: 600, lineSpacing: 12 });
+    const msg = txt(this, W / 2, 0, this.script.endingMessage, { size: 34, wrap: 600, lineSpacing: 12 });
     const cardH = msg.height + 70;
     const areaBottom = H - 440;
     const cy = Math.max(60, (areaBottom - cardH) / 2 + 20);
@@ -218,13 +218,13 @@ class EndingScene extends Phaser.Scene {
     items.push(this.add.container(0, 0, [card, msg]));
 
     // 짧은 반응: 이모지 하나만 누르면 끝. 이 화면을 떠날 때 구글폼으로 조용히 보내요 (sendReaction)
-    items.push(txt(this, W / 2, H - 395, ui.surveyQuestion, { size: 36, bold: true }));
+    items.push(txt(this, W / 2, H - 395, ui.surveyQuestion, { size: 36 }));
     this.answerButtons = ui.surveyOptions.map((opt, i) => {
       const b = makeButton(this, W / 2 + (i - 1) * 215, H - 285, 200, 124, '', () => this.answer(opt), {
         fill: '#ffffff', stroke: THEME.color.line, textColor: THEME.color.ink
       });
       b.face.add(txt(this, 0, -22, opt.emoji, { size: 50 }));
-      b.face.add(txt(this, 0, 34, opt.label, { size: 26, bold: true }));
+      b.face.add(txt(this, 0, 34, opt.label, { size: 26 }));
       b.optId = opt.id;
       items.push(b);
       return b;

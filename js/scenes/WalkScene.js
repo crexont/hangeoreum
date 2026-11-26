@@ -76,9 +76,9 @@ class WalkScene extends Phaser.Scene {
     const bg = this.add.rectangle(0, 0, THEME.W, THEME.H, hex(THEME.color.bg), 1).setOrigin(0).setScrollFactor(0).setDepth(D);
     const card = this.add.graphics().setScrollFactor(0).setDepth(D);
     drawCard(card, 90, THEME.H / 2 - 130, THEME.W - 180, 360, { radius: 40, depth: 10 });
-    const time = txt(this, THEME.W / 2, THEME.H / 2 - 50, this.brk.time, { size: 44, color: THEME.color.accent, bold: true })
+    const time = txt(this, THEME.W / 2, THEME.H / 2 - 50, this.brk.time, { size: 44, color: THEME.color.accent })
       .setScrollFactor(0).setDepth(D);
-    const title = txt(this, THEME.W / 2, THEME.H / 2 + 20, this.brk.title, { size: 60, bold: true }).setScrollFactor(0).setDepth(D);
+    const title = txt(this, THEME.W / 2, THEME.H / 2 + 20, this.brk.title, { size: 60 }).setScrollFactor(0).setDepth(D);
     const dots = txt(this, THEME.W / 2, THEME.H / 2 + 110, this.breaks.map((b, i) => (i <= GameState.breakIndex ? '●' : '○')).join('  '),
       { size: 30, color: THEME.color.sub }).setScrollFactor(0).setDepth(D);
     const parts = [bg, card, time, title, dots];
@@ -86,7 +86,7 @@ class WalkScene extends Phaser.Scene {
     if (w) {
       const ui = this.script.ui;
       parts.push(txt(this, THEME.W / 2, THEME.H / 2 + 185, `${ui.weatherLabel} · ${ui.weather[w.id] || w.id}`,
-        { size: 30, bold: true, color: THEME.color.accentDark }).setScrollFactor(0).setDepth(D));
+        { size: 30, color: THEME.color.accentDark }).setScrollFactor(0).setDepth(D));
     }
     this.time.delayedCall(1700, () => {
       this.tweens.add({
@@ -120,20 +120,15 @@ class WalkScene extends Phaser.Scene {
   }
 
   drawMap() {
-    if (this.textures.exists('map')) {
-      this.add.image(0, 0, 'map').setOrigin(0).setDisplaySize(MAP.width, MAP.height).setDepth(0);
-    } else {
-      // 도트 맵은 처음 한 번만 그리고 다음 쉬는 시간·재시작 때 재사용
-      makePixelMap(this);
-      this.add.image(0, 0, 'mapArt').setOrigin(0).setDepth(0);
-      const z = MAP.smokingArea, b1 = MAP.buildings.start, b2 = MAP.buildings.goal;
-      this.sign(z.x + z.w / 2, z.y + 30, this.text.signs.smoking, 28);
-      this.sign(b1.door.x, b1.y + 250, this.text.signs.start);
-      this.sign(b2.door.x, 278, this.text.signs.goal, 28);
-      this.sign(205, 1715, this.text.signs.ramp, 28);
-      this.sign(360, 1645, this.text.signs.stairs, 28);
-    }
-    const z = MAP.smokingArea;
+    // 도트 맵은 처음 한 번만 그리고 다음 쉬는 시간·재시작 때 재사용
+    makePixelMap(this);
+    this.add.image(0, 0, 'mapArt').setOrigin(0).setDepth(0);
+    const z = MAP.smokingArea, b1 = MAP.buildings.start, b2 = MAP.buildings.goal;
+    this.sign(z.x + z.w / 2, z.y + 30, this.text.signs.smoking, 28);
+    this.sign(b1.door.x, b1.y + 250, this.text.signs.start);
+    this.sign(b2.door.x, 278, this.text.signs.goal, 28);
+    this.sign(205, 1715, this.text.signs.ramp, 28);
+    this.sign(360, 1645, this.text.signs.stairs, 28);
 
     // 도착 표시 (이번 쉬는 시간의 목적지). 흡연자 모드면 다 피울 때까지 흡연구역에 🚬 표시
     this.goalStar = txt(this, this.to.star.x, this.to.star.y, '⭐', { size: 44 }).setDepth(3).setVisible(this.smokeDone);
@@ -147,7 +142,7 @@ class WalkScene extends Phaser.Scene {
   }
 
   sign(x, y, label, size = 30) {
-    const t = txt(this, x, y, label, { size, bold: true }).setDepth(4);
+    const t = txt(this, x, y, label, { size }).setDepth(4);
     const bg = this.add.graphics().setDepth(3);
     drawCard(bg, x - t.width / 2 - 18, y - t.height / 2 - 10, t.width + 36, t.height + 20, { radius: 18, depth: 5, lineWidth: 3 });
     return t;
@@ -201,7 +196,7 @@ class WalkScene extends Phaser.Scene {
   }
 
   makeBubble(labelText, barColor) {
-    const label = txt(this, 0, -18, labelText, { size: 30, bold: true });
+    const label = txt(this, 0, -18, labelText, { size: 30 });
     const bw = Math.max(label.width + 40, 240);
     const bg = this.add.graphics();
     bg.fillStyle(0xffffff, 0.96);
@@ -362,13 +357,13 @@ class WalkScene extends Phaser.Scene {
     const panel = fix(this.add.graphics());
     drawCard(panel, 16, 14, THEME.W - 32, 92, { radius: 30, depth: 6, alpha: 0.96 });
 
-    this.clockText = fix(txt(this, 40, 62, '', { size: 38, bold: true, ox: 0 }));
-    this.windText = fix(txt(this, THEME.W - 40, 62, '', { size: 30, bold: true, ox: 1, color: THEME.color.sub }));
+    this.clockText = fix(txt(this, 40, 62, '', { size: 38, ox: 0 }));
+    this.windText = fix(txt(this, THEME.W - 40, 62, '', { size: 30, ox: 1, color: THEME.color.sub }));
     this.updateClock();
     this.updateWindHud();
 
     // "냄새 뱀" 배지는 HUD 아래 둘째 줄 왼쪽
-    const badgeText = txt(this, 0, 0, this.text.smellBadge, { size: 28, bold: true, color: '#ffffff' });
+    const badgeText = txt(this, 0, 0, this.text.smellBadge, { size: 28, color: '#ffffff' });
     const badgeBg = this.add.graphics();
     badgeBg.fillStyle(0xc98b52, 0.95).fillRoundedRect(-badgeText.width / 2 - 18, -24, badgeText.width + 36, 48, 24);
     this.smellBadge = this.add.container(16 + badgeText.width / 2 + 18, 148, [badgeBg, badgeText])
@@ -378,7 +373,7 @@ class WalkScene extends Phaser.Scene {
     if (this.smokerMode) {
       const g = this.add.graphics();
       drawCard(g, -200, -24, 200, 48, { radius: 24, depth: 4, lineWidth: 3 });
-      this.glareText = txt(this, -100, 0, `${this.text.glareLabel} ${GameState.vars.glares}`, { size: 28, bold: true });
+      this.glareText = txt(this, -100, 0, `${this.text.glareLabel} ${GameState.vars.glares}`, { size: 28 });
       this.add.container(THEME.W - 16, 148, [g, this.glareText]).setScrollFactor(0, 0, true).setDepth(D);
     }
   }
@@ -392,7 +387,7 @@ class WalkScene extends Phaser.Scene {
     this.hint = this.add.container(0, 0).setDepth(D).setVisible(false);
     const ring = this.add.circle(0, 0, 34, hex(THEME.color.accent), 0.35);
     const hand = txt(this, 14, 36, '👆', { size: 56 });
-    const label = txt(this, 0, -64, this.text.tapHint, { size: 30, bold: true, color: '#ffffff' });
+    const label = txt(this, 0, -64, this.text.tapHint, { size: 30, color: '#ffffff' });
     const labelBg = this.add.graphics();
     labelBg.fillStyle(hex(THEME.color.accentDark), 0.95).fillRoundedRect(-label.width / 2 - 18, -64 - 24, label.width + 36, 48, 24);
     this.hint.add([ring, labelBg, label, hand]);
@@ -830,7 +825,7 @@ class WalkScene extends Phaser.Scene {
     GameState.addStat('coughs');
     this.breath = 0.5;
     this.cameras.main.shake(220, 0.006);
-    const t = txt(this, this.pos.x + 50, this.pos.y - 110, this.text.cough, { size: 34, bold: true, color: THEME.color.late }).setDepth(6001);
+    const t = txt(this, this.pos.x + 50, this.pos.y - 110, this.text.cough, { size: 34, color: THEME.color.late }).setDepth(6001);
     this.tweens.add({ targets: t, y: t.y - 50, alpha: 0, duration: 900, onComplete: () => t.destroy() });
   }
 

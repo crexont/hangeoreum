@@ -16,7 +16,7 @@ class DialogueBox {
     g.strokeRoundedRect(this.x + 12, this.y + 12, this.w - 24, this.h - 24, 26);
 
     this.nameBg = scene.add.graphics().setDepth(101);
-    this.nameText = txt(scene, 0, this.y, '', { size: 30, bold: true, color: '#ffffff' }).setDepth(102);
+    this.nameText = txt(scene, 0, this.y, '', { size: 30, color: '#ffffff' }).setDepth(102);
 
     this.body = txt(scene, this.x + 44, this.y + 56, '', {
       size: 36, wrap: this.w - 88, align: 'left', ox: 0, oy: 0, lineSpacing: 14
